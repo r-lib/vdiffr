@@ -97,6 +97,12 @@ should be displayed on Travis.
 You can also set the \code{VDIFFR_LOG_PATH} environment variable with
 \code{Sys.setenv()} to unconditionally (also interactively) log failures
 in the file pointed by the variable.
+
+An error while drawing a plot stops the current \code{\link[testthat:test_that]{testthat::test_that()}}
+block. In local test runs, testthat may remove SVG files for later
+expectations in that block because it treats those snapshots as unused.
+Put each \code{expect_doppelganger()} in its own \code{\link[testthat:test_that]{testthat::test_that()}} block
+so that the remaining expectations still run if a plot errors.
 }
 
 \examples{

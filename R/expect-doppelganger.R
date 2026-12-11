@@ -77,6 +77,12 @@
 #' `Sys.setenv()` to unconditionally (also interactively) log failures
 #' in the file pointed by the variable.
 #'
+#' An error while drawing a plot stops the current [testthat::test_that()]
+#' block. In local test runs, testthat may remove SVG files for later
+#' expectations in that block because it treats those snapshots as unused.
+#' Put each `expect_doppelganger()` in its own [testthat::test_that()] block
+#' so that the remaining expectations still run if a plot errors.
+#'
 #' @examples
 #' if (FALSE) {  # Not run
 #'

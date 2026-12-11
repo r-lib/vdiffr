@@ -15,7 +15,13 @@ test_that("base doppelgangers pass", {
     text(0.5, 0.8, expression(x[i] + over(x, y)), font = 5)
   }
 
-  expect_doppelganger("Base doppelganger with symbol", p_base_symbol)
+  # R 4.5.3 corrected the vertical position of plotmath subscripts.
+  variant <- if (getRversion() >= "4.5.3") "r-4.5.3"
+  expect_doppelganger(
+    "Base doppelganger with symbol",
+    p_base_symbol,
+    variant = variant
+  )
 })
 
 test_that("grid doppelgangers pass", {
